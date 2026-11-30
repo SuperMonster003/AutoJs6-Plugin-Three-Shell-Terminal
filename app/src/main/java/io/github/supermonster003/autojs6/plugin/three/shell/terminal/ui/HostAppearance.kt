@@ -2,6 +2,7 @@ package io.github.supermonster003.autojs6.plugin.three.shell.terminal.ui
 
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.net.Uri
 import android.os.Bundle
 import android.os.LocaleList
@@ -20,13 +21,46 @@ import java.util.concurrent.Executors
  * zh-CN: AutoJs6 经版本化设置 provider 发布的外观快照 (语言, 夜间模式, 主题色). 在工作线程经不稳定 provider
  * 客户端读取; 格式错误, 来源不符或协议不符时解码为 null, 调用方回退到系统值 (独立设置页规范第 7 节). 从不写回宿主.
  */
-internal data class HostAppearance(val language: String, val dark: Boolean, val primary: Int, val accent: Int) {
+internal data class HostAppearance(
+    val language: String,
+    val dark: Boolean,
+    val primary: Int,
+    val accent: Int,
+    /** The night mode policy of AutoJs6 is to follow the system. */
+    val followsSystem: Boolean = false,
+) {
 
     companion object {
 
         /** Last successful read of this process; null until the first read completes or when the host is unavailable. */
         @Volatile
         var cached: HostAppearance? = null
+
+        private var restored = false
+
+        /** Replaced by instrumentation only. */
+        @Volatile
+        internal var reader: (Context) -> HostAppearance? = ::read
+
+        /**
+         * The last host appearance. Before the first read of a process this is the copy the previous
+         * process stored, so a cold start draws its first frame in the last AutoJs6 language, night
+         * mode and theme. Main thread.
+         */
+        fun known(context: Context): HostAppearance? {
+            if (!restored) {
+                restored = true
+                if (cached == null) cached = HostAppearanceCopy.load(context)
+            }
+            return cached
+        }
+
+        /** A read accepted by a screen: kept for this process and stored for the next one. Main thread. */
+        fun accept(context: Context, next: HostAppearance?) {
+            val changed = known(context) != next
+            cached = next
+            if (changed) HostAppearanceCopy.store(context, next)
+        }
 
         val worker: Executor = Executors.newSingleThreadExecutor { runnable -> Thread(runnable, "HostAppearance").apply { isDaemon = true } }
 
@@ -49,7 +83,8 @@ internal data class HostAppearance(val language: String, val dark: Boolean, val 
             require(typesValid)
             val tag = requireNotNull(value.getString(C.KEY_RESOLVED_LANGUAGE_TAG))
             require(isLanguageTag(tag))
-            HostAppearance(tag, value.getBoolean(C.KEY_DARK_MODE_ACTIVE), value.getInt(C.KEY_THEME_COLOR_PRIMARY), value.getInt(C.KEY_THEME_COLOR_ACCENT))
+            HostAppearance(tag, value.getBoolean(C.KEY_DARK_MODE_ACTIVE), value.getInt(C.KEY_THEME_COLOR_PRIMARY), value.getInt(C.KEY_THEME_COLOR_ACCENT),
+                value.getString(C.KEY_DARK_MODE_POLICY) == C.DARK_MODE_FOLLOW_SYSTEM)
         }.getOrNull()
 
         private val LANGUAGE_TAG = Regex("[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*")
@@ -60,6 +95,69 @@ internal data class HostAppearance(val language: String, val dark: Boolean, val 
     }
 
 }
+
+/**
+ * The last host appearance stored for the next process: a cache, not a user choice, so neither a
+ * settings export nor a backup lists it. Pure JVM apart from the preferences.
+ */
+internal object HostAppearanceCopy {
+    const val FILE = "host-appearance"
+    private const val KEY_LANGUAGE = "language"
+    private const val KEY_DARK = "dark"
+    private const val KEY_PRIMARY = "primary"
+    private const val KEY_ACCENT = "accent"
+    private const val KEY_FOLLOWS_SYSTEM = "followsSystem"
+
+    fun entries(appearance: HostAppearance): Map<String, Any> = linkedMapOf(
+        KEY_LANGUAGE to appearance.language,
+        KEY_DARK to appearance.dark,
+        KEY_PRIMARY to appearance.primary,
+        KEY_ACCENT to appearance.accent,
+        KEY_FOLLOWS_SYSTEM to appearance.followsSystem,
+    )
+
+    /** The stored copy, or null when a part is missing or malformed. */
+    fun fromStored(values: Map<String, *>): HostAppearance? {
+        return HostAppearance(
+            language = (values[KEY_LANGUAGE] as? String)
+                ?.takeIf { Locale.forLanguageTag(it).language.isNotBlank() } ?: return null,
+            dark = values[KEY_DARK] as? Boolean ?: return null,
+            primary = values[KEY_PRIMARY] as? Int ?: return null,
+            accent = values[KEY_ACCENT] as? Int ?: return null,
+            followsSystem = values[KEY_FOLLOWS_SYSTEM] as? Boolean ?: return null,
+        )
+    }
+
+    /**
+     * The copy for the first frame of a process. Of an AutoJs6 that follows the system only the
+     * policy is kept: its night mode is the system's now, which may have changed since.
+     */
+    fun load(context: Context): HostAppearance? = runCatching { fromStored(preferences(context).all) }.getOrNull()
+        ?.let { copy -> if (copy.followsSystem) copy.copy(dark = systemDark()) else copy }
+
+    /** Stores [appearance]; null clears the copy, so a missing host falls back to the system. */
+    fun store(context: Context, appearance: HostAppearance?) {
+        val editor = preferences(context).edit().clear()
+        appearance?.let(::entries)?.forEach { (key, value) ->
+            when (value) {
+                is Int -> editor.putInt(key, value)
+                is Boolean -> editor.putBoolean(key, value)
+                else -> editor.putString(key, value.toString())
+            }
+        }
+        editor.apply()
+    }
+
+    private fun preferences(context: Context) =
+        (context.applicationContext ?: context).getSharedPreferences(FILE, Context.MODE_PRIVATE)
+}
+
+/**
+ * The night mode of the process: the system's, or the recorded one while there is one. The
+ * configuration of an Activity can still carry the old mode while a recorded one is being replaced.
+ */
+internal fun systemDark(): Boolean = Resources.getSystem().configuration.uiMode and
+    Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
 
 /**
  * The appearance a screen actually uses: the plugin's own [AppearancePreferences] layered over the
@@ -87,11 +185,10 @@ internal data class Appearance(val language: String, val dark: Boolean, val prim
         /** The no-host fallback theme color shared by the standalone plugins (`theme_color_default`). */
         const val DEFAULT_COLOR = 0xFFFFDEAD.toInt()
 
-        fun resolve(context: Context, host: HostAppearance? = HostAppearance.cached): Appearance {
+        fun resolve(context: Context, host: HostAppearance? = HostAppearance.known(context)): Appearance {
             val configuration = context.resources.configuration
             val systemLanguage = configuration.locales[0].toLanguageTag()
-            val systemDark = configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-            return AppearancePreferences.read(context).resolve(host, systemLanguage, systemDark)
+            return AppearancePreferences.read(context).resolve(host, systemLanguage, systemDark())
         }
 
         /** Pure resolution without plugin preferences (tests, defaults): host values win, the system fills the gaps. */

@@ -1,5 +1,6 @@
 package io.github.supermonster003.autojs6.plugin.three.shell.terminal.ui
 
+import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.graphics.Color
@@ -46,6 +47,26 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
     /** Subclasses return true while a dialog holds an unconfirmed draft; the screen is then not recreated under it. */
     protected open fun hasUnconfirmedDialog(): Boolean = false
 
+    /**
+     * Whether this screen records its night mode with the system. Translucent screens have no starting
+     * window and do not: a changed mode makes the system relaunch the screen, and the others record it anyway.
+     */
+    protected open val recordsNightMode: Boolean get() = true
+
+    private val processConfiguration = object : ComponentCallbacks {
+        /**
+         * The process can get its new night mode after a screen was recreated for it, with no further
+         * callback to the screen.
+         */
+        override fun onConfigurationChanged(newConfig: Configuration) {
+            val resumed = lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
+            if (resumed && !hasUnconfirmedDialog() && appearanceChanged()) recreate()
+        }
+
+        @Deprecated("Deprecated in Java")
+        override fun onLowMemory() = Unit
+    }
+
     override fun onUserInteraction() {
         interacted = true
         super.onUserInteraction()
@@ -53,6 +74,7 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         systemContext = newBase
+        if (recordsNightMode) ApplicationNightModeSync.sync(newBase)
         val resolved = Appearance.resolve(newBase)
         applied = resolved
         delegate.localNightMode = if (resolved.dark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
@@ -90,19 +112,42 @@ abstract class HostAppearanceActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         interacted = false
-        if (!hasUnconfirmedDialog() && (applied != Appearance.resolve(systemContext) || colorSchemeChanged())) {
+        if (!hasUnconfirmedDialog() && (appearanceChanged() || colorSchemeChanged())) {
             recreate()
             return
         }
         val expected = ++appearanceGeneration
         HostAppearance.worker.execute {
-            val next = HostAppearance.read(applicationContext)
+            val next = HostAppearance.reader(applicationContext)
             runOnUiThread {
                 if (expected != appearanceGeneration || isFinishing || isDestroyed) return@runOnUiThread
-                HostAppearance.cached = next
-                if (!interacted && !hasUnconfirmedDialog() && applied != Appearance.resolve(systemContext, next)) recreate()
+                HostAppearance.accept(applicationContext, next)
+                if (!interacted && !hasUnconfirmedDialog() && appearanceChanged()) recreate()
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        applicationContext.registerComponentCallbacks(processConfiguration)
+    }
+
+    override fun onStop() {
+        applicationContext.unregisterComponentCallbacks(processConfiguration)
+        super.onStop()
+    }
+
+    /**
+     * A process started under a recorded night mode sees that mode as the system's, so AutoJs6
+     * beginning to follow the system looks like no change until the new mode is recorded.
+     */
+    private fun appearanceChanged(): Boolean =
+        applied != Appearance.resolve(systemContext) || recordsNightMode && ApplicationNightModeSync.pending(this)
+
+    /** A changed appearance reaches the system before the relaunch, so both land together. */
+    override fun recreate() {
+        if (recordsNightMode) ApplicationNightModeSync.sync(this)
+        super.recreate()
     }
 
     override fun onPause() {

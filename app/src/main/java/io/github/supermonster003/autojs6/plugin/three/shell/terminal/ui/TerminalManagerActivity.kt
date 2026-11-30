@@ -21,6 +21,9 @@ class TerminalManagerActivity : HostAppearanceActivity() {
 
     override fun hasUnconfirmedDialog(): Boolean = dialog?.isShowing == true
 
+    /** Translucent: only the dialog is drawn. */
+    override val recordsNightMode: Boolean get() = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         dialog = TerminalManagerDialog.show(this, onDismissed = {

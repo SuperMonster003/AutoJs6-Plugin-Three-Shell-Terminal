@@ -37,7 +37,7 @@ session.show();
 - `exec` 預設在指令結束後保留互動式 shell; 需要等待結束碼時, 同時設定 `keepOpen: false` 與 `wait: true`.
 - 同步方法會阻塞腳本線程, 不能在介面線程呼叫; 多數方法還有返回 Promise 的 `Async` 形式.
 - 腳本結束後工作階段繼續運行, 不再需要時呼叫 `session.close()`. 操作失敗時拋出帶 `code` 的 `TerminalError`.
-- 完整的選項與事件見 [AutoJs6 文檔 > 終端](https://docs.autojs6.com/#/terminal).
+- 完整的選項與事件見 [AutoJs6 文檔 > 終端](https://supermonster003.github.io/AutoJs6-Documentation/#/terminal).
 
 ### 運行要求
 

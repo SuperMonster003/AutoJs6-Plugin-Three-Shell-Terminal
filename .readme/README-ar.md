@@ -301,8 +301,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - مشروع AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- توثيق AutoJs6: https://docs.autojs6.com
-- توثيق وحدة الطرفية: https://docs.autojs6.com/#/terminal
+- توثيق AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- توثيق وحدة الطرفية: https://supermonster003.github.io/AutoJs6-Documentation/#/terminal
 - المكون الإضافي Node.js Runtime: https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime
 - jackpal Android-Terminal-Emulator (محاكاة الطرفية ومكتبات pty الأصلية, Apache-2.0): https://github.com/jackpal/Android-Terminal-Emulator
 - إشعارات الجهات الخارجية: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal/blob/master/THIRD_PARTY_NOTICES.md

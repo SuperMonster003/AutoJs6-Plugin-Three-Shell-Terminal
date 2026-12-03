@@ -301,8 +301,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - Проект AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Документация AutoJs6: https://docs.autojs6.com
-- Документация модуля terminal: https://docs.autojs6.com/#/terminal
+- Документация AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Документация модуля terminal: https://supermonster003.github.io/AutoJs6-Documentation/#/terminal
 - Плагин Node.js Runtime: https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime
 - jackpal Android-Terminal-Emulator (эмуляция терминала и нативные библиотеки pty, Apache-2.0): https://github.com/jackpal/Android-Terminal-Emulator
 - Уведомления о сторонних компонентах: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal/blob/master/THIRD_PARTY_NOTICES.md

@@ -301,8 +301,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - AutoJs6 프로젝트: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 문서: https://docs.autojs6.com
-- 터미널 모듈 문서: https://docs.autojs6.com/#/terminal
+- AutoJs6 문서: https://supermonster003.github.io/AutoJs6-Documentation
+- 터미널 모듈 문서: https://supermonster003.github.io/AutoJs6-Documentation/#/terminal
 - Node.js Runtime 플러그인: https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime
 - jackpal Android-Terminal-Emulator (터미널 에뮬레이션과 pty 네이티브 라이브러리, Apache-2.0): https://github.com/jackpal/Android-Terminal-Emulator
 - 서드파티 고지: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal/blob/master/THIRD_PARTY_NOTICES.md

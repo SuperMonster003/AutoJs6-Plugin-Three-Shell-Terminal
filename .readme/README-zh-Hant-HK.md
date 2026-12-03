@@ -301,8 +301,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - AutoJs6 專案: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 文件: https://docs.autojs6.com
-- 終端機模組文件: https://docs.autojs6.com/#/terminal
+- AutoJs6 文件: https://supermonster003.github.io/AutoJs6-Documentation
+- 終端機模組文件: https://supermonster003.github.io/AutoJs6-Documentation/#/terminal
 - Node.js Runtime 外掛: https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime
 - jackpal Android-Terminal-Emulator (終端機模擬與 pty 原生程式庫, Apache-2.0): https://github.com/jackpal/Android-Terminal-Emulator
 - 第三方聲明: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal/blob/master/THIRD_PARTY_NOTICES.md

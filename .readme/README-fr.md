@@ -301,8 +301,8 @@ Le code du projet est publié sous la [Mozilla Public License 2.0](https://githu
 ******
 
 - Projet AutoJs6: https://github.com/SuperMonster003/AutoJs6
-- Documentation AutoJs6: https://docs.autojs6.com
-- Documentation du module terminal: https://docs.autojs6.com/#/terminal
+- Documentation AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation
+- Documentation du module terminal: https://supermonster003.github.io/AutoJs6-Documentation/#/terminal
 - Plugin Node.js Runtime: https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime
 - jackpal Android-Terminal-Emulator (émulation de terminal et bibliothèques natives pty, Apache-2.0): https://github.com/jackpal/Android-Terminal-Emulator
 - Avis de tiers: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal/blob/master/THIRD_PARTY_NOTICES.md

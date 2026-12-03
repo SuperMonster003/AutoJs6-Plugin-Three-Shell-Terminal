@@ -37,7 +37,7 @@ session.show();
 - Par défaut, `exec` garde un shell interactif après la fin de la commande; pour attendre le code de sortie, définissez à la fois `keepOpen: false` et `wait: true`.
 - Les méthodes synchrones bloquent le thread du script et ne peuvent pas être appelées sur le thread de l'interface; la plupart des méthodes ont aussi une forme `Async` qui renvoie une Promise.
 - Les sessions continuent après la fin du script; appelez `session.close()` quand vous n'en avez plus besoin. Une opération qui échoue lève une `TerminalError` avec un `code`.
-- Pour toutes les options et tous les événements, consultez [Documentation AutoJs6 > Terminal](https://docs.autojs6.com/#/terminal).
+- Pour toutes les options et tous les événements, consultez [Documentation AutoJs6 > Terminal](https://supermonster003.github.io/AutoJs6-Documentation/#/terminal).
 
 ### Prérequis
 

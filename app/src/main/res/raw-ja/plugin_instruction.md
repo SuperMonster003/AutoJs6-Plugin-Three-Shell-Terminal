@@ -37,7 +37,7 @@ session.show();
 - `exec` は既定でコマンド終了後も対話型 shell を残します. 終了コードを待つには `keepOpen: false` と `wait: true` を両方指定します.
 - 同期メソッドはスクリプトのスレッドをブロックするため, UI スレッドでは呼び出せません. ほとんどのメソッドには Promise を返す `Async` 版もあります.
 - スクリプトが終了してもセッションは動き続けるため, 不要になったら `session.close()` を呼び出します. 操作に失敗すると `code` 付きの `TerminalError` がスローされます.
-- すべてのオプションとイベントは [AutoJs6 ドキュメント > ターミナル](https://docs.autojs6.com/#/terminal) を参照してください.
+- すべてのオプションとイベントは [AutoJs6 ドキュメント > ターミナル](https://supermonster003.github.io/AutoJs6-Documentation/#/terminal) を参照してください.
 
 ### 動作要件
 

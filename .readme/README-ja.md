@@ -301,8 +301,8 @@ app/src/main/res/raw-*/plugin_instruction.md
 ******
 
 - AutoJs6 プロジェクト: https://github.com/SuperMonster003/AutoJs6
-- AutoJs6 ドキュメント: https://docs.autojs6.com
-- ターミナルモジュールのドキュメント: https://docs.autojs6.com/#/terminal
+- AutoJs6 ドキュメント: https://supermonster003.github.io/AutoJs6-Documentation
+- ターミナルモジュールのドキュメント: https://supermonster003.github.io/AutoJs6-Documentation/#/terminal
 - Node.js Runtime プラグイン: https://github.com/SuperMonster003/AutoJs6-Plugin-NodeJs-Runtime
 - jackpal Android-Terminal-Emulator (端末エミュレーションと pty ネイティブライブラリ, Apache-2.0): https://github.com/jackpal/Android-Terminal-Emulator
 - サードパーティ通知: https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal/blob/master/THIRD_PARTY_NOTICES.md

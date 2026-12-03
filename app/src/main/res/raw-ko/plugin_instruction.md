@@ -37,7 +37,7 @@ session.show();
 - `exec`는 기본적으로 명령이 끝난 뒤에도 대화형 shell을 남깁니다. 종료 코드를 기다리려면 `keepOpen: false`와 `wait: true`를 함께 지정합니다.
 - 동기 메서드는 스크립트 스레드를 차단하므로 UI 스레드에서 호출할 수 없습니다. 대부분의 메서드에는 Promise를 반환하는 `Async` 형태도 있습니다.
 - 스크립트가 끝나도 세션은 계속 실행되므로, 더 이상 필요 없으면 `session.close()`를 호출합니다. 작업이 실패하면 `code`가 담긴 `TerminalError`가 발생합니다.
-- 모든 옵션과 이벤트는 [AutoJs6 문서 > 터미널](https://docs.autojs6.com/#/terminal)을 참고하세요.
+- 모든 옵션과 이벤트는 [AutoJs6 문서 > 터미널](https://supermonster003.github.io/AutoJs6-Documentation/#/terminal)을 참고하세요.
 
 ### 요구 사항
 

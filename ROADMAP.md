@@ -1,5 +1,7 @@
 # AutoJs6 3-Shell Terminal 插件 Roadmap
 
+> 本项目已于 2026-12 停止维护, 以下未勾选的条目没有实施.
+
 本文是 `AutoJs6-Plugin-Three-Shell-Terminal` (显示名 `3-Shell Terminal`; 将 AutoJs6 宿主 6.8.0 开发线中的内置终端能力 (多会话 pty shell, 前台服务, 快捷键栏, 文本选择, 会话管理器, 经 Node.js Runtime 插件提供的 node / npm / corepack 命令与 npm 镜像源设置) 整体迁出为独立插件, 并为脚本提供全局对象 `terminal`) 的可执行状态表.
 以 2026-10-01 的宿主本地代码快照 (`AutoJs6 master@bf102da416`, `VERSION_NAME=6.8.0`, `VERSION_BUILD=5302`, 6.8.0 尚未正式发布, 终端功能从未进入任何 tag), 平台版本插件 `1.8.3`, 上游 jackpal Android-Terminal-Emulator (`35188f8a8b57989a4a4ec9485e11187b46be26d9`, Apache-2.0) 与 Node.js Runtime 插件 1.5.6 (build 221, `NODE_CLI` 契约 schema 1) 为起点, 每个条目均可独立 Check 并落地, 后续会话按阶段逐步推进.
 

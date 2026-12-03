@@ -185,7 +185,7 @@ minimum host build: 5304 (6.8.0)
 
 ******
 
-The plugin's plans and progress are maintained as a checkable list in ROADMAP.md, organized by phase with acceptance criteria and evidence levels. Unchecked items express intent rather than current capabilities; discussion via Issues is welcome.
+The plugin's plans and progress are recorded as a checkable list in ROADMAP.md, organized by phase with acceptance criteria and evidence levels. Unchecked items were not implemented.
 
 - [View ROADMAP.md](https://github.com/SuperMonster003/AutoJs6-Plugin-Three-Shell-Terminal/blob/master/ROADMAP.md)
 

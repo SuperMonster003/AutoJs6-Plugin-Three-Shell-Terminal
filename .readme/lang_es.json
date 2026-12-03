@@ -63,7 +63,7 @@
   "p_plugin_interface": "La siguiente información está dirigida a desarrolladores del anfitrión AutoJs6 y de plugins; el anfitrión usa estos identificadores para descubrir el plugin y negociar la compatibilidad",
   "p_contract_service": "`ThreeShellTerminalPluginService` responde a `{{ plugin_service_action }}` (category `{{ plugin_service_category }}`) e implementa el contrato terminal-api del host `{{ plugin_aidl_interface }}` a partir de la fase P2. `ThreeShellTerminalPluginInfoService` responde a `{{ plugin_info_action }}` con PluginInfo. `WakeActivity` permite al host activar el plugin; la pantalla del terminal se abre mediante `org.autojs.plugin.TERMINAL_OPEN`. `ThreeShellTerminalExplorerActionService` responde a `org.autojs.plugin.EXPLORER_ACTION` (protocolo Explorer Action v23) con la acción \"Abrir en la terminal\" para una sola carpeta, que ejecuta `ThreeShellTerminalExplorerActivity`.",
   "h3_roadmap": "Hoja de ruta",
-  "p_roadmap": "Los planes y el progreso del plugin se mantienen como una lista verificable en ROADMAP.md, organizada por fases con criterios de aceptación y niveles de evidencia. Los elementos sin marcar expresan intención y no capacidades actuales; la discusión mediante Issues es bienvenida.",
+  "p_roadmap": "Los planes y el progreso del plugin se registran como una lista verificable en ROADMAP.md, organizada por fases con criterios de aceptación y niveles de evidencia. Los elementos sin marcar no se implementaron.",
   "text_link_roadmap": "Ver ROADMAP.md",
   "h3_release_history": "Historial de versiones",
   "h5_for_more_release_history": "Para más historial de versiones",
